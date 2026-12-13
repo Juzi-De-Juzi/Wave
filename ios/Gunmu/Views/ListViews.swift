@@ -91,7 +91,7 @@ struct TodoView: View {
     var body: some View {
         VStack(spacing: 12) {
             HStack(spacing: 10) {
-                TextField("要做的事…", text: $input)
+                TextField(L.t("要做的事…", "What to do…"), text: $input)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 12)
                     .background(
@@ -118,7 +118,7 @@ struct TodoView: View {
 
             if store.items.isEmpty {
                 Spacer()
-                Text("还没有条目，上面加一条试试")
+                Text(L.t("还没有条目，上面加一条试试", "No items yet — add one above"))
                     .font(.footnote)
                     .foregroundStyle(Color.gunmuSub)
                 Spacer()
@@ -173,7 +173,7 @@ struct DiaryView: View {
                 draft = ""
                 editing = true
             } label: {
-                Label("写一篇", systemImage: "square.and.pencil")
+                Label(L.t("写一篇", "New entry"), systemImage: "square.and.pencil")
                     .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
@@ -187,7 +187,7 @@ struct DiaryView: View {
 
             if store.entries.isEmpty {
                 Spacer()
-                Text("还没有日记")
+                Text(L.t("还没有日记", "No entries yet"))
                     .font(.footnote)
                     .foregroundStyle(Color.gunmuSub)
                 Spacer()
@@ -225,14 +225,14 @@ struct DiaryView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
                 .padding(16)
-                .navigationTitle("今天的日记")
+                .navigationTitle(L.t("今天的日记", "Today's entry"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("取消") { editing = false }
+                        Button(L.t("取消", "Cancel")) { editing = false }
                     }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("保存") {
+                        Button(L.t("保存", "Save")) {
                             store.add(draft)
                             editing = false
                         }

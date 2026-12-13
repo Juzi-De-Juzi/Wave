@@ -86,7 +86,7 @@ struct FormToolView: View {
                     hideKeyboard()
                     result = run(values)
                 } label: {
-                    Text("运行")
+                    Text(L.t("运行", "Run"))
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
@@ -102,7 +102,7 @@ struct FormToolView: View {
                 if !result.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
-                            Text("结果")
+                            Text(L.t("结果", "Result"))
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundStyle(Color.gunmuSub)
                             Spacer()
@@ -113,7 +113,8 @@ struct FormToolView: View {
                                     showCopied = false
                                 }
                             } label: {
-                                Label(showCopied ? "已复制" : "复制", systemImage: showCopied ? "checkmark" : "doc.on.doc")
+                                Label(showCopied ? L.t("已复制", "Copied") : L.t("复制", "Copy"),
+                                      systemImage: showCopied ? "checkmark" : "doc.on.doc")
                                     .font(.system(size: 12))
                                     .foregroundStyle(Color.gunmuPrimary)
                             }
@@ -171,11 +172,11 @@ struct QRView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("内容")
+                Text(L.t("内容", "Content"))
                     .font(.system(size: 12))
                     .foregroundStyle(Color.gunmuSub)
 
-                TextField("要生成二维码的文字或链接", text: $text)
+                TextField(L.t("要生成二维码的文字或链接", "Text or link to encode"), text: $text)
                     .font(.system(size: 15))
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
@@ -194,7 +195,7 @@ struct QRView: View {
                     hideKeyboard()
                     image = makeQR(text)
                 } label: {
-                    Text("生成")
+                    Text(L.t("生成", "Generate"))
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
@@ -218,7 +219,7 @@ struct QRView: View {
                         Button {
                             UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
                         } label: {
-                            Label("保存到相册", systemImage: "square.and.arrow.down")
+                            Label(L.t("保存到相册", "Save to Photos"), systemImage: "square.and.arrow.down")
                                 .font(.system(size: 14))
                                 .foregroundStyle(Color.gunmuPrimary)
                         }

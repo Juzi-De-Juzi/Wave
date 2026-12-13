@@ -13,7 +13,9 @@ struct HomeView: View {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         if q.isEmpty { return Registry.all }
         return Registry.all.filter {
-            $0.name.lowercased().contains(q) || $0.id.lowercased().contains(q)
+            $0.name.lowercased().contains(q)
+                || $0.id.lowercased().contains(q)
+                || $0.nameZh.contains(q)
         }
     }
 
@@ -23,7 +25,7 @@ struct HomeView: View {
                 header
                 searchBox
                 HStack {
-                    SectionTitle(text: query.isEmpty ? "常用" : "搜索结果")
+                    SectionTitle(text: query.isEmpty ? L.t("常用", "All tools") : L.t("搜索结果", "Results"))
                     Spacer()
                     Text("\(filtered.count) / \(Registry.all.count)")
                         .font(.system(size: 12))
@@ -43,14 +45,14 @@ struct HomeView: View {
                 }
 
                 if filtered.isEmpty {
-                    Text("没找到，换个关键词试试")
+                    Text(L.t("没找到，换个关键词试试", "Nothing found — try another keyword"))
                         .font(.footnote)
                         .foregroundStyle(Color.gunmuSub)
                         .frame(maxWidth: .infinity)
                         .padding(.top, 40)
                 }
 
-                Text("纯本地处理 · 无账号 · 无网络请求")
+                Text(L.t("纯本地处理 · 无账号 · 无网络请求", "On-device only · no account · no network"))
                     .font(.system(size: 11))
                     .foregroundStyle(Color.gunmuSub)
                     .frame(maxWidth: .infinity)
@@ -60,7 +62,7 @@ struct HomeView: View {
             .padding(.bottom, 28)
         }
         .background(GunmuBackground())
-        .navigationTitle("滚木工具箱")
+        .navigationTitle(L.t("滚木工具箱", "Gunmu"))
         .navigationBarTitleDisplayMode(.large)
     }
 
@@ -75,10 +77,10 @@ struct HomeView: View {
             .frame(width: 50, height: 50)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text("常用的小工具，都在这里")
+                Text(L.t("常用的小工具，都在这里", "All the little tools you need"))
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(Color.gunmuText)
-                Text("iOS 版 · \(Registry.version)")
+                Text("iOS · \(Registry.version)")
                     .font(.system(size: 11))
                     .foregroundStyle(Color.gunmuSub)
             }
@@ -91,7 +93,7 @@ struct HomeView: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(Color.gunmuSub)
-            TextField("搜索工具名称…", text: $query)
+            TextField(L.t("搜索工具名称…", "Search tools…"), text: $query)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .foregroundStyle(Color.gunmuText)
