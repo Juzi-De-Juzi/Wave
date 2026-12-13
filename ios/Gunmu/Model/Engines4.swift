@@ -575,12 +575,12 @@ enum E4 {
 
     static func unitDP(_ v: String, _ from: String, _ to: String) -> String {
         guard let x = n(v) else { return t("填个数值", "Enter a value") }
-        let f = from.trimmingCharacters(in: .whitespaces).lowercased()
-        let t2 = to.trimmingCharacters(in: .whitespaces).lowercased()
-        let scale: Double = f == "px" ? (t2 == "pt" ? 1.0 / 4 : 1) : 1
+        let fromU = from.trimmingCharacters(in: .whitespaces).lowercased()
+        let toU = to.trimmingCharacters(in: .whitespaces).lowercased()
+        let scale: Double = fromU == "px" ? (toU == "pt" ? 1.0 / 4 : 1) : 1
         let ios = x * scale
-        return t("\(f(x)) \(f) → \(String(format: "%.2f", ios)) \(t2)\n安卓 dp 与 iOS pt 基本 1:1；px 要除以屏幕密度（@2x 除 2，@3x 除 3）",
-                 "\(f(x)) \(f) → \(String(format: "%.2f", ios)) \(t2)\nAndroid dp ≈ iOS pt; px depends on density")
+        return t("\(f(x)) \(fromU) → \(String(format: "%.2f", ios)) \(toU)\n安卓 dp 与 iOS pt 基本 1:1；px 要除以屏幕密度（@2x 除 2，@3x 除 3）",
+                 "\(f(x)) \(fromU) → \(String(format: "%.2f", ios)) \(toU)\nAndroid dp ≈ iOS pt; px depends on density")
     }
 
     static func safeArea(_ q: String) -> String {
@@ -757,18 +757,18 @@ enum E4 {
 
     static func typingResult(_ target: String, _ typed: String, _ seconds: String) -> String {
         guard let s = n(seconds), s > 0 else { return t("填用时（秒）", "Enter time in seconds") }
-        let t = target
-        let y = typed
+        let targetText = target
+        let typedText = typed
         var correct = 0
-        for (i, ch) in y.enumerated() {
-            if i < t.count, t[t.index(t.startIndex, offsetBy: i)] == ch { correct += 1 } else { break }
+        for (i, ch) in typedText.enumerated() {
+            if i < targetText.count, targetText[targetText.index(targetText.startIndex, offsetBy: i)] == ch { correct += 1 } else { break }
         }
-        let acc = Double(correct) / Double(max(t.count, 1)) * 100
-        let cpm = Double(y.count) / s * 60
+        let acc = Double(correct) / Double(max(targetText.count, 1)) * 100
+        let cpm = Double(typedText.count) / s * 60
         let wpmEn = cpm / 5
         let wpmZh = cpm
-        return t("用时 \(f(s)) 秒\n输入 \(y.count) 字符，正确 \(correct)\n准确率 \(String(format: "%.1f", acc))%\n速度 \(String(format: "%.0f", cpm)) 字符/分\n英文 WPM \(String(format: "%.0f", wpmEn))，中文 \(String(format: "%.0f", wpmZh)) 字/分",
-                 "\(f(s)) s\n\(y.count) chars, \(correct) correct\nAccuracy \(String(format: "%.1f", acc))%\n\(String(format: "%.0f", cpm)) CPM\nWPM \(String(format: "%.0f", wpmEn)) / \(String(format: "%.0f", wpmZh))")
+        return t("用时 \(f(s)) 秒\n输入 \(typedText.count) 字符，正确 \(correct)\n准确率 \(String(format: "%.1f", acc))%\n速度 \(String(format: "%.0f", cpm)) 字符/分\n英文 WPM \(String(format: "%.0f", wpmEn))，中文 \(String(format: "%.0f", wpmZh)) 字/分",
+                 "\(f(s)) s\n\(typedText.count) chars, \(correct) correct\nAccuracy \(String(format: "%.1f", acc))%\n\(String(format: "%.0f", cpm)) CPM\nWPM \(String(format: "%.0f", wpmEn)) / \(String(format: "%.0f", wpmZh))")
     }
 
     static func reactionBench(_ msS: String, _ ageS: String) -> String {
@@ -787,9 +787,9 @@ enum E4 {
 
     static func game2048(_ tileS: String) -> String {
         guard let tile = n(tileS), tile >= 4 else { return t("填目标方块，如 2048", "Enter a target tile like 2048") }
-        let n = Int(log2(tile))
-        let merges = (1 << (n - 1)) - 1
-        let score = tile / 2 * n * 2
+        let step = Int(log2(tile))
+        let merges = (1 << (step - 1)) - 1
+        let score = tile / 2 * Double(step) * 2
         let moves = merges * 2
         return t("合成 \(Int(tile)) 需要 \(merges) 次合并\n理论最低步数约 \(moves) 步\n理论分数约 \(score)\n4×4 棋盘能放下的最大块是 131072（几乎不可能）",
                  "To make \(Int(tile)): \(merges) merges\n≥ \(moves) moves\nScore ≈ \(score)")
