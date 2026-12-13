@@ -84,10 +84,11 @@ struct Tool: Identifiable {
 }
 
 enum Registry {
-    static let version = "2.1 For iOS Beta"
+    static let version = "2.1 For iOS Beta 2"
 
     /// 每次访问都重新构建，保证切换语言后名称/字段立刻跟着变。
-    static var all: [Tool] {
+    /// 第一批工具（52 个）。
+    private static var base: [Tool] {
         [
             // MARK: 换算与算术
             Tool("calc", "科学计算器", "Scientific Calculator", .calc, "function",
@@ -339,6 +340,9 @@ enum Registry {
                  run: { v in Engines.draw(v[0], v[1]) })
         ]
     }
+
+    /// 全部工具：第一批 + 第二批。
+    static var all: [Tool] { base + Tools2.all }
 
     static var categories: [String] {
         [L.t("全部", "All")] + Cat.allCases.map { $0.title }

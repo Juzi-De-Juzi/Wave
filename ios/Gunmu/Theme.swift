@@ -95,3 +95,14 @@ struct SectionTitle: View {
             .padding(.leading, 4)
     }
 }
+
+/// 震动反馈：跟着设置里的开关走，iOS 17 之前也能用。
+enum Haptics {
+    static func tap(_ style: UIImpactFeedbackGenerator.FeedbackStyle = .medium) {
+        let on = UserDefaults.standard.object(forKey: "gunmu.haptics") as? Bool ?? true
+        guard on else { return }
+        let gen = UIImpactFeedbackGenerator(style: style)
+        gen.prepare()
+        gen.impactOccurred()
+    }
+}

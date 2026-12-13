@@ -85,6 +85,7 @@ struct FormToolView: View {
                     guard let run = tool.run else { return }
                     hideKeyboard()
                     result = run(values)
+                    Haptics.tap()
                 } label: {
                     Text(L.t("运行", "Run"))
                         .font(.system(size: 16, weight: .semibold))
