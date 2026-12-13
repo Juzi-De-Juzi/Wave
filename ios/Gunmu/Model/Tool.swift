@@ -94,7 +94,7 @@ struct Tool: Identifiable {
 }
 
 enum Registry {
-    static let version = "2.1 For iOS Beta 3"
+    static let version = "2.1"
 
     /// 每次访问都重新构建，保证切换语言后名称/字段立刻跟着变。
     /// 第一批工具（52 个）。
@@ -290,7 +290,7 @@ enum Registry {
                  run: { v in Engines.lineOps(v[0], v[1]) }),
 
             Tool("replace", "查找替换", "Find & Replace", .text, "arrow.triangle.2.circlepath",
-                 fields: [ToolField("原文本", "Source text", def: "滚木很好用", multiline: true),
+                 fields: [ToolField("原文本", "Source text", def: "Wave 很好用", multiline: true),
                           ToolField("查找", "Find", def: "很好用"),
                           ToolField("替换为", "Replace with", def: "真香")],
                  run: { v in Engines.replace(v[0], v[1], v[2]) }),

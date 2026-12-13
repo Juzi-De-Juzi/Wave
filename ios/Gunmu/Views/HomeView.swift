@@ -62,7 +62,7 @@ struct HomeView: View {
             .padding(.bottom, 28)
         }
         .background(GunmuBackground())
-        .navigationTitle(L.t("滚木工具箱", "Gunmu"))
+        .navigationTitle(L.t("Wave 工具箱", "Wave"))
         .navigationBarTitleDisplayMode(.large)
     }
 

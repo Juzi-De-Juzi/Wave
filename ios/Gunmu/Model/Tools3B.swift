@@ -116,7 +116,7 @@ extension Tools3 {
                  run: { v in E3.semver(v[0], v[1]) }),
 
             Tool("aso", "App Store 字数", "ASO Limits", .codec, "text.magnifyingglass",
-                 fields: [ToolField("标题", "Title", def: "滚木工具箱"),
+                 fields: [ToolField("标题", "Title", def: "Wave 工具箱"),
                           ToolField("副标题", "Subtitle", def: "本地离线小工具合集"),
                           ToolField("关键词", "Keywords", def: "工具,计算器,离线")],
                  run: { v in E3.asoLimits(v[0], v[1], v[2]) }),

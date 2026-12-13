@@ -51,12 +51,12 @@ jobs:
           set -e
           mkdir -p Payload
           cp -R build/Release-iphoneos/Gunmu.app Payload/
-          zip -qry Gunmu-2.1-iOS-Beta3.ipa Payload
-          ls -lh Gunmu-2.1-iOS-Beta3.ipa
+          zip -qry Wave-2.1.ipa Payload
+          ls -lh Wave-2.1.ipa
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Gunmu-2.1-iOS-Beta3
-          path: ios/Gunmu-2.1-iOS-Beta3.ipa
+          name: Wave-2.1
+          path: ios/Wave-2.1.ipa
           retention-days: 30

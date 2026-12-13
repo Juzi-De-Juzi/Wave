@@ -48,7 +48,7 @@ enum Tools2 {
                  run: { v in Engines2.regression(v[0], v[1]) }),
 
             Tool("entropy", "信息熵", "Entropy", .codec, "shield.lefthalf.filled",
-                 fields: [ToolField("文本", "Text", def: "hello 滚木", multiline: true)],
+                 fields: [ToolField("文本", "Text", def: "hello Wave", multiline: true)],
                  run: { v in Engines2.entropy(v[0]) }),
 
             // MARK: 文本处理
@@ -96,7 +96,7 @@ enum Tools2 {
 
             // MARK: 编码与安全
             Tool("base32", "Base32 编解码", "Base32", .codec, "textformat.123",
-                 fields: [ToolField("文本", "Text", def: "滚木 Gunmu", multiline: true),
+                 fields: [ToolField("文本", "Text", def: "Wave Toolbox", multiline: true),
                           ToolField("enc / dec", "enc / dec", def: "enc")],
                  run: { v in Engines2.base32(v[0], v[1]) }),
 
@@ -106,7 +106,7 @@ enum Tools2 {
                  run: { v in Engines2.base58(v[0], v[1]) }),
 
             Tool("hexstr", "Hex 与字符串", "Hex ↔ String", .codec, "chevron.left.forwardslash.chevron.right",
-                 fields: [ToolField("文本或十六进制", "Text or hex", def: "滚木", multiline: true),
+                 fields: [ToolField("文本或十六进制", "Text or hex", def: "Wave", multiline: true),
                           ToolField("enc 转十六进制 / dec 转回文本", "enc / dec", def: "enc")],
                  run: { v in Engines2.hex(v[0], v[1]) }),
 

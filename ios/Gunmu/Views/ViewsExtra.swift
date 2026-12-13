@@ -122,6 +122,7 @@ struct PomodoroView: View {
 
 struct SettingsView: View {
     @AppStorage("gunmu.haptics") private var haptics = true
+    @AppStorage("gunmu.onboarded") private var onboarded = true
     @AppStorage("gunmu.appearance") private var appearance = "system"
     @AppStorage("gunmu.lang") private var lang = "system"
 
@@ -143,11 +144,20 @@ struct SettingsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 // 头部
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("滚木 Gunmu")
-                        .font(.system(size: 20, weight: .semibold))
-                        .foregroundStyle(Color.gunmuText)
-                    Text(L.t("纯本地工具箱 · iOS 版", "Offline toolbox · iOS"))
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 10) {
+                        WaveMark()
+                            .stroke(style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                            .foregroundStyle(Color.gunmuPrimary)
+                            .frame(width: 34, height: 18)
+                        Text("Wave")
+                            .font(.system(size: 22, weight: .bold, design: .rounded))
+                            .foregroundStyle(Color.gunmuText)
+                        Text(L.t("工具箱", "Toolbox"))
+                            .font(.system(size: 22, weight: .bold))
+                            .foregroundStyle(Color.gunmuText)
+                    }
+                    Text(L.t("纯本地工具箱 · iOS 2.1 正式版", "Offline toolbox · iOS 2.1"))
                         .font(.system(size: 13))
                         .foregroundStyle(Color.gunmuSub)
                 }
@@ -207,8 +217,8 @@ struct SettingsView: View {
                 // 关于
                 VStack(alignment: .leading, spacing: 12) {
                     SectionTitle(text: L.t("关于这一版", "About this build"))
-                    Text(L.t("Beta 3：工具补到 \(Registry.all.count) 个，新增图片、PDF、文件、iOS 开发和通用开发几大类，全部支持中英切换和深浅色。传感器、全盘文件遍历、音视频导出这三类仍然做不了。",
-                             "Beta 3: \(Registry.all.count) tools, with image, PDF, file, iOS-dev and general-dev categories, all bilingual and light/dark aware. Sensors, whole-disk scanning and AV export still don't work on iOS."))
+                    Text(L.t("2.1 正式版：\(Registry.all.count) 个工具全部离线，覆盖换算、文本、编码、图片、PDF、文件、iOS 开发、通用开发、设计排版、数据算法与生活娱乐。界面支持中英双语与深浅色，启动页五页介绍可重看。传感器、全盘文件遍历、音视频导出这三类受 iOS 沙盒限制仍然做不了。",
+                             "2.1: \(Registry.all.count) offline tools covering converters, text, encoding, images, PDF, files, iOS dev, general dev, design, algorithms and lifestyle. Bilingual UI with light/dark themes and a five-page intro you can replay. Sensors, whole-disk scanning and AV export remain impossible on iOS."))
                         .font(.system(size: 13))
                         .foregroundStyle(Color.gunmuText)
                         .lineSpacing(3)
@@ -221,13 +231,34 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     SectionTitle(text: L.t("版本信息", "Version"))
                     infoRow(L.t("版本", "Version"), Registry.version)
-                    infoRow(L.t("构建号", "Build"), "4")
+                    infoRow(L.t("构建号", "Build"), "5")
                     infoRow(L.t("工具数量", "Tools"), "\(Registry.all.count)")
                     infoRow(L.t("系统要求", "Requires"), "iOS 16.0+")
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(16)
                 .gunmuGlass(corner: 18)
+
+                // 重看启动介绍
+                Button {
+                    Haptics.tap()
+                    onboarded = false
+                } label: {
+                    HStack {
+                        Image(systemName: "sparkles")
+                        Text(L.t("重看启动介绍", "Replay intro"))
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 12))
+                            .foregroundStyle(Color.gunmuSub)
+                    }
+                    .font(.system(size: 14))
+                    .foregroundStyle(Color.gunmuPrimary)
+                    .padding(16)
+                    .frame(maxWidth: .infinity)
+                    .gunmuGlass(corner: 18)
+                }
+                .buttonStyle(.plain)
 
                 // 仓库
                 Link(destination: URL(string: "https://github.com/Juzi-De-Juzi/Gun-Mu")!) {

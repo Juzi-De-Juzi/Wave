@@ -226,8 +226,8 @@ extension Tools3 {
 
             // 十、趣味与教学（4）
             Tool("typing", "打字测速", "Typing Test", .fun, "keyboard",
-                 fields: [ToolField("目标文本", "Target", def: "滚木工具箱 beta3", multiline: true),
-                          ToolField("你输入的", "Typed", def: "滚木工具箱 beta3", multiline: true),
+                 fields: [ToolField("目标文本", "Target", def: "Wave 工具箱 2.1", multiline: true),
+                          ToolField("你输入的", "Typed", def: "Wave 工具箱 2.1", multiline: true),
                           ToolField("用时（秒）", "Seconds", def: "30")],
                  run: { v in E4.typingResult(v[0], v[1], v[2]) }),
 
