@@ -9,7 +9,7 @@
 > 当前版本：**2.1 正式版**（versionCode 34，安装包约 1.3 MB）
 > 包名：`com.jzh.gunmu`（未改动，可直接覆盖安装，数据保留）· minSdk 24 · targetSdk 35
 > 界面语言：简体中文 / 繁體中文（香港）/ 繁體中文（台灣）/ English / 日本語 / 한국어 / Français / Русский / Español（共 9 种）
-> iOS 版见 [`ios` 分支](https://github.com/Juzi-De-Juzi/Gun-Mu/tree/ios)
+> iOS 版见 [`ios` 分支](https://github.com/Juzi-De-Juzi/Wave/tree/ios)
 
 ---
 
