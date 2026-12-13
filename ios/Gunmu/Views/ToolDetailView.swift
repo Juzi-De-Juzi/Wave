@@ -18,6 +18,8 @@ struct ToolDetailView: View {
                 TodoView()
             case .diary:
                 DiaryView()
+            case .image, .file:
+                MediaToolView(tool: tool)
             }
         }
         .background(GunmuBackground())

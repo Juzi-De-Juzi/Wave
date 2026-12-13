@@ -1,11 +1,13 @@
 import SwiftUI
 
-enum ToolKind {
+enum ToolKind: Equatable {
     case form
     case qr
     case timer
     case todo
     case diary
+    case image
+    case file
 }
 
 /// 工具分类（中英对照）。
@@ -65,13 +67,19 @@ struct Tool: Identifiable {
     let kind: ToolKind
     let fields: [ToolField]
     let run: (([String]) -> String)?
+    /// 图片 / 文件类工具的处理器：参数、图片、文件 → 结果
+    let mediaRun: (([String], [UIImage], [URL]) -> MediaResult)?
+    /// 最多可以选几个文件 / 图片
+    let maxPick: Int
 
     var name: String { L.t(nameZh, nameEn) }
 
     init(_ id: String, _ zh: String, _ en: String, _ cat: Cat, _ icon: String,
          kind: ToolKind = .form,
          fields: [ToolField] = [],
-         run: (([String]) -> String)? = nil) {
+         run: (([String]) -> String)? = nil,
+         mediaRun: (([String], [UIImage], [URL]) -> MediaResult)? = nil,
+         maxPick: Int = 1) {
         self.id = id
         self.nameZh = zh
         self.nameEn = en
@@ -80,11 +88,13 @@ struct Tool: Identifiable {
         self.kind = kind
         self.fields = fields
         self.run = run
+        self.mediaRun = mediaRun
+        self.maxPick = maxPick
     }
 }
 
 enum Registry {
-    static let version = "2.1 For iOS Beta 2"
+    static let version = "2.1 For iOS Beta 3"
 
     /// 每次访问都重新构建，保证切换语言后名称/字段立刻跟着变。
     /// 第一批工具（52 个）。
@@ -342,7 +352,7 @@ enum Registry {
     }
 
     /// 全部工具：第一批 + 第二批。
-    static var all: [Tool] { base + Tools2.all }
+    static var all: [Tool] { base + Tools2.all + Tools3.all }
 
     static var categories: [String] {
         [L.t("全部", "All")] + Cat.allCases.map { $0.title }

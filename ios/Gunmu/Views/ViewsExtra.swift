@@ -207,8 +207,8 @@ struct SettingsView: View {
                 // 关于
                 VStack(alignment: .leading, spacing: 12) {
                     SectionTitle(text: L.t("关于这一版", "About this build"))
-                    Text(L.t("Beta 2：工具补到 \(Registry.all.count) 个，全部支持中英切换和深浅色。文件系统、传感器、音视频编解码这几类依赖安卓系统接口的工具仍然没搬，iOS 沙盒做不到。",
-                             "Beta 2: \(Registry.all.count) tools, all bilingual, with light/dark themes. File-system, sensor and media-codec tools still can't be ported — the iOS sandbox doesn't allow them."))
+                    Text(L.t("Beta 3：工具补到 \(Registry.all.count) 个，新增图片、PDF、文件、iOS 开发和通用开发几大类，全部支持中英切换和深浅色。传感器、全盘文件遍历、音视频导出这三类仍然做不了。",
+                             "Beta 3: \(Registry.all.count) tools, with image, PDF, file, iOS-dev and general-dev categories, all bilingual and light/dark aware. Sensors, whole-disk scanning and AV export still don't work on iOS."))
                         .font(.system(size: 13))
                         .foregroundStyle(Color.gunmuText)
                         .lineSpacing(3)
@@ -221,7 +221,7 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     SectionTitle(text: L.t("版本信息", "Version"))
                     infoRow(L.t("版本", "Version"), Registry.version)
-                    infoRow(L.t("构建号", "Build"), "2")
+                    infoRow(L.t("构建号", "Build"), "3")
                     infoRow(L.t("工具数量", "Tools"), "\(Registry.all.count)")
                     infoRow(L.t("系统要求", "Requires"), "iOS 16.0+")
                 }
