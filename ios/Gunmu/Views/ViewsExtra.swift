@@ -261,7 +261,7 @@ struct SettingsView: View {
                 .buttonStyle(.plain)
 
                 // 仓库
-                Link(destination: URL(string: "https://github.com/Juzi-De-Juzi/Gun-Mu")!) {
+                Link(destination: URL(string: "https://github.com/Juzi-De-Juzi/Wave")!) {
                     HStack {
                         Image(systemName: "link")
                         Text(L.t("GitHub 仓库", "GitHub Repository"))
