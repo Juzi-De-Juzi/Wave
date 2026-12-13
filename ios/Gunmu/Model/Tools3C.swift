@@ -240,7 +240,7 @@ extension Tools3 {
                  fields: [ToolField("目标方块", "Target tile", def: "2048")],
                  run: { v in E4.game2048(v[0]) }),
 
-            Tool("morse", "摩斯电码", "Morse Code", .fun, "dot.radiowaves.left.and.right",
+            Tool("morseplus", "摩斯电码进阶", "Morse Advanced", .fun, "dot.radiowaves.left.and.right",
                  fields: [ToolField("文本或电码", "Text or code", def: "SOS", multiline: true),
                           ToolField("enc 编码 / dec 解码", "enc / dec", def: "enc")],
                  run: { v in E4.morseCode(v[0], v[1]) })

@@ -221,7 +221,7 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     SectionTitle(text: L.t("版本信息", "Version"))
                     infoRow(L.t("版本", "Version"), Registry.version)
-                    infoRow(L.t("构建号", "Build"), "3")
+                    infoRow(L.t("构建号", "Build"), "4")
                     infoRow(L.t("工具数量", "Tools"), "\(Registry.all.count)")
                     infoRow(L.t("系统要求", "Requires"), "iOS 16.0+")
                 }
