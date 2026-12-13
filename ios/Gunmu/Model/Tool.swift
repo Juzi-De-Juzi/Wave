@@ -319,7 +319,7 @@ enum Registry {
                  run: { v in Engines.contrast(v[0], v[1]) }),
 
             Tool("qr", "二维码生成", "QR Generator", .image, "qrcode", kind: .qr,
-                 fields: [ToolField("内容", "Content", def: "https://github.com/Juzi-De-Juzi/Gun-Mu")]),
+                 fields: [ToolField("内容", "Content", def: "https://github.com/Juzi-De-Juzi/Wave")]),
 
             // MARK: 健康与生活
             Tool("bmi", "BMI 与体脂", "BMI & Body Fat", .health, "figure.stand",

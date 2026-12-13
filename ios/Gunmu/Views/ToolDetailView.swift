@@ -169,7 +169,7 @@ func hideKeyboard() {
 struct QRView: View {
     let tool: Tool
 
-    @State private var text = "https://github.com/Juzi-De-Juzi/Gun-Mu"
+    @State private var text = "https://github.com/Juzi-De-Juzi/Wave"
     @State private var image: UIImage?
 
     var body: some View {

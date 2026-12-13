@@ -112,7 +112,7 @@ extension Tools3 {
                  run: { v in E4.mockJson(v[0], v[1]) }),
 
             Tool("qrpayload", "二维码内容解析", "QR Payload", .codec, "qrcode",
-                 fields: [ToolField("扫码内容", "Payload", def: "https://github.com/Juzi-De-Juzi/Gun-Mu", multiline: true)],
+                 fields: [ToolField("扫码内容", "Payload", def: "https://github.com/Juzi-De-Juzi/Wave", multiline: true)],
                  run: { v in E4.qrPayload(v[0]) }),
 
             // 八、设计与排版（12）
