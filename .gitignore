@@ -15,3 +15,8 @@ local.properties
 .gradle/
 *.iml
 .DS_Store
+
+# 补丁包与发布密钥
+patch-keys/
+*.wpt
+*.pem
