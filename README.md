@@ -6,8 +6,8 @@
 
 ![Wave 工具箱](banner-face.png)
 
-> 当前版本：**2.2 Beta2**（versionCode 38，安装包约 1.3 MB）
-> 包名：`com.jzh.gunmu`（未改动，可直接覆盖安装，数据保留）· minSdk 24 · targetSdk 35
+> 当前版本：**2.2 Beta3**（versionCode 39，安装包约 1.3 MB）
+> 包名：`com.jzh.wave`（标识已由旧 `com.jzh.gunmu` 更换，需先卸载旧版再安装，旧数据清空）· minSdk 24 · targetSdk 35
 > 界面语言：简体中文 / 繁體中文（香港）/ 繁體中文（台灣）/ English / 日本語 / 한국어 / Français / Русский / Español（共 9 种）
 > iOS 版见 [`ios` 分支](https://github.com/Juzi-De-Juzi/Wave/tree/ios)
 
@@ -19,7 +19,7 @@
 
 图标是一条白色的波浪线，落在深蓝的夜里：一个连续的、轻轻起伏的曲线。工具箱这件事本身没什么戏剧性，但一个好用的工具应该像波形一样——需要的时候出现一下，用完就退到背景里，不占注意力。
 
-仓库仍叫 `Gun-Mu`，包名仍是 `com.jzh.gunmu`，这两个是历史包袱：改了会让老用户覆盖安装失败、数据丢失，所以留着。你在手机上看到的名字、图标和界面里的文案，全部是 Wave。
+仓库名仍是 `Gun-Mu`；包名在 2.2 Beta3 由旧 `com.jzh.gunmu` 更换为 `com.jzh.wave`。你在手机上看到的名字、图标和界面里的文案，全部是 Wave。
 
 ---
 
@@ -153,7 +153,7 @@ keytool -genkeypair -keystore my.keystore -alias wave \
 ├── tools/                         # 补丁打包、签名、编译、回归测试脚本
 ├── app/src/main/
 │   ├── AndroidManifest.xml
-│   ├── java/com/jzh/gunmu/        # 页面、工具引擎、加密、语言、多语言查表
+│   ├── java/com/jzh/wave/         # 页面、工具引擎、加密、语言、多语言查表
 │   └── res/
 │       ├── layout/                # 页面布局
 │       ├── drawable/              # 自绘线性图标 + 卡片 / 波纹
