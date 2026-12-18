@@ -23,7 +23,7 @@ targets:
         PRODUCT_NAME: Gunmu
         PRODUCT_BUNDLE_IDENTIFIER: com.jzh.gunmu
         MARKETING_VERSION: "2.2"
-        CURRENT_PROJECT_VERSION: "38"
+        CURRENT_PROJECT_VERSION: "39"
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Wave

@@ -128,6 +128,9 @@ struct SettingsView: View {
     @AppStorage("gunmu.lang") private var lang = "system"
 
     @State private var showLicenses = false
+    @State private var expanded: Expanded? = nil
+
+    private enum Expanded { case theme, language }
 
     var body: some View {
         ScrollView {
@@ -234,19 +237,26 @@ struct SettingsView: View {
     // MARK: 偏好卡
     private var preferencesCard: some View {
         VStack(spacing: 0) {
-            Menu {
-                ForEach(Appearance.allCases) { item in
-                    Button { appearance = item.rawValue } label: {
-                        HStack {
-                            if appearance == item.rawValue { Image(systemName: "checkmark") }
-                            Text(item.title)
+            rowLabel(L.t("主题", "Theme"),
+                     value: (Appearance(rawValue: appearance) ?? .system).title,
+                     dropArrow: true, expanded: expanded == .theme)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    Haptics.tap()
+                    withAnimation(.easeInOut(duration: 0.22)) {
+                        expanded = expanded == .theme ? nil : .theme
+                    }
+                }
+
+            if expanded == .theme {
+                optionStack {
+                    ForEach(Appearance.allCases) { item in
+                        optionRow(item.title, selected: appearance == item.rawValue) {
+                            appearance = item.rawValue
+                            withAnimation(.easeInOut(duration: 0.18)) { expanded = nil }
                         }
                     }
                 }
-            } label: {
-                rowLabel(L.t("主题", "Theme"),
-                         value: (Appearance(rawValue: appearance) ?? .system).title,
-                         showChevron: false, dropDown: true)
             }
 
             Divider().opacity(0.35)
@@ -264,19 +274,26 @@ struct SettingsView: View {
 
             Divider().opacity(0.35)
 
-            Menu {
-                ForEach(AppLanguage.allCases) { item in
-                    Button { lang = item.rawValue } label: {
-                        HStack {
-                            if lang == item.rawValue { Image(systemName: "checkmark") }
-                            Text(item.title)
+            rowLabel(L.t("语言", "Language"),
+                     value: (AppLanguage(rawValue: lang) ?? .system).title,
+                     dropArrow: true, expanded: expanded == .language)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    Haptics.tap()
+                    withAnimation(.easeInOut(duration: 0.22)) {
+                        expanded = expanded == .language ? nil : .language
+                    }
+                }
+
+            if expanded == .language {
+                optionStack {
+                    ForEach(AppLanguage.allCases) { item in
+                        optionRow(item.title, selected: lang == item.rawValue) {
+                            lang = item.rawValue
+                            withAnimation(.easeInOut(duration: 0.18)) { expanded = nil }
                         }
                     }
                 }
-            } label: {
-                rowLabel(L.t("语言", "Language"),
-                         value: (AppLanguage(rawValue: lang) ?? .system).title,
-                         showChevron: false, dropDown: true)
             }
         }
         .gunmuGlass(corner: 18)
@@ -325,7 +342,9 @@ struct SettingsView: View {
     }
 
     private func rowLabel(_ title: String, value: String,
-                          showChevron: Bool, dropDown: Bool = false) -> some View {
+                          showChevron: Bool = false,
+                          dropArrow: Bool = false,
+                          expanded: Bool = false) -> some View {
         HStack(spacing: 12) {
             Text(title)
                 .font(.system(size: 15))
@@ -334,14 +353,47 @@ struct SettingsView: View {
             Text(value)
                 .font(.system(size: 14))
                 .foregroundStyle(Color.gunmuSub)
-            if dropDown {
+            if dropArrow {
                 Image(systemName: "chevron.down")
                     .font(.system(size: 12))
                     .foregroundStyle(Color.gunmuSub)
+                    .rotationEffect(.degrees(expanded ? 180 : 0))
             }
             if showChevron { chevron }
         }
         .padding(18)
+    }
+
+    /// 行内展开的选项列表：内嵌在偏好卡内部，不弹系统浮层。
+    private func optionStack<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        VStack(spacing: 0) { content() }
+            .padding(.vertical, 6)
+            .padding(.horizontal, 6)
+            .background(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(Color.gunmuPrimary.opacity(0.07))
+            )
+            .padding(.horizontal, 18)
+            .padding(.bottom, 12)
+    }
+
+    private func optionRow(_ title: String, selected: Bool,
+                           action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: "checkmark")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Color.gunmuPrimary)
+                    .opacity(selected ? 1 : 0)
+                Text(title)
+                    .font(.system(size: 15))
+                    .foregroundStyle(Color.gunmuText)
+                Spacer()
+            }
+            .padding(.vertical, 11)
+            .padding(.horizontal, 10)
+        }
+        .buttonStyle(.plain)
     }
 
     private func footNote(_ text: String) -> some View {
