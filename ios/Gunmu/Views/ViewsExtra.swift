@@ -118,7 +118,8 @@ struct PomodoroView: View {
     }
 }
 
-// MARK: - 设置
+
+// MARK: - 关于 / 设置
 
 struct SettingsView: View {
     @AppStorage("gunmu.haptics") private var haptics = true
@@ -126,177 +127,272 @@ struct SettingsView: View {
     @AppStorage("gunmu.appearance") private var appearance = "system"
     @AppStorage("gunmu.lang") private var lang = "system"
 
-    private var appearanceBinding: Binding<Appearance> {
-        Binding(
-            get: { Appearance(rawValue: appearance) ?? .system },
-            set: { appearance = $0.rawValue }
-        )
-    }
-
-    private var languageBinding: Binding<AppLanguage> {
-        Binding(
-            get: { AppLanguage(rawValue: lang) ?? .system },
-            set: { lang = $0.rawValue }
-        )
-    }
+    @State private var showLicenses = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                // 头部
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack(spacing: 10) {
-                        WaveMark()
-                            .stroke(style: StrokeStyle(lineWidth: 3, lineCap: .round))
-                            .foregroundStyle(Color.gunmuPrimary)
-                            .frame(width: 34, height: 18)
-                        Text("Wave")
-                            .font(.system(size: 22, weight: .bold, design: .rounded))
-                            .foregroundStyle(Color.gunmuText)
-                        Text(L.t("工具箱", "Toolbox"))
-                            .font(.system(size: 22, weight: .bold))
-                            .foregroundStyle(Color.gunmuText)
-                    }
-                    Text(L.t("纯本地工具箱 · iOS 2.1 正式版", "Offline toolbox · iOS 2.1"))
-                        .font(.system(size: 13))
-                        .foregroundStyle(Color.gunmuSub)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(18)
-                .gunmuGlass(corner: 20)
+                brandCard
 
-                // 外观
-                VStack(alignment: .leading, spacing: 12) {
-                    SectionTitle(text: L.t("外观", "Appearance"))
+                compatibilityCard
+                footNote(L.t("Wave 不联网、不登录、无广告；所有数据只存在这台设备上，卸载即删除。",
+                              "Wave stays offline, no account, no ads. All data lives on this device and is removed on uninstall."))
 
-                    Text(L.t("主题", "Theme"))
-                        .font(.system(size: 13))
-                        .foregroundStyle(Color.gunmuText)
+                SectionTitle(text: L.t("偏好", "Preferences"))
+                preferencesCard
+                footNote(L.t("主题可跟随系统；切换语言后，工具名称、字段名与结果立即更新。",
+                              "Theme follows the system; switching language updates tool names, labels and results right away."))
 
-                    Picker(L.t("主题", "Theme"), selection: appearanceBinding) {
-                        ForEach(Appearance.allCases) { item in
-                            Text(item.title).tag(item)
-                        }
-                    }
-                    .pickerStyle(.segmented)
+                licenseCard
 
-                    Divider().opacity(0.4)
-
-                    Toggle(L.t("震动反馈", "Haptics"), isOn: $haptics)
-                        .tint(.gunmuPrimary)
-                        .font(.system(size: 14))
-
-                    Text(L.t("iOS 26 及以上会自动使用系统液态玻璃材质，旧系统使用毛玻璃。",
-                             "iOS 26+ uses the system Liquid Glass material; older versions fall back to frosted glass."))
-                        .font(.system(size: 12))
-                        .foregroundStyle(Color.gunmuSub)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(16)
-                .gunmuGlass(corner: 18)
-
-                // 语言
-                VStack(alignment: .leading, spacing: 12) {
-                    SectionTitle(text: L.t("语言", "Language"))
-
-                    Picker(L.t("语言", "Language"), selection: languageBinding) {
-                        ForEach(AppLanguage.allCases) { item in
-                            Text(item.title).tag(item)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-
-                    Text(L.t("工具名称、字段名和结果都会跟着切换。", "Tool names, field labels and results all switch over."))
-                        .font(.system(size: 12))
-                        .foregroundStyle(Color.gunmuSub)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(16)
-                .gunmuGlass(corner: 18)
-
-                // 关于
-                VStack(alignment: .leading, spacing: 12) {
-                    SectionTitle(text: L.t("关于这一版", "About this build"))
-                    Text(L.t("2.1 正式版：\(Registry.all.count) 个工具全部离线，覆盖换算、文本、编码、图片、PDF、文件、iOS 开发、通用开发、设计排版、数据算法与生活娱乐。界面支持中英双语与深浅色，启动页五页介绍可重看。传感器、全盘文件遍历、音视频导出这三类受 iOS 沙盒限制仍然做不了。",
-                             "2.1: \(Registry.all.count) offline tools covering converters, text, encoding, images, PDF, files, iOS dev, general dev, design, algorithms and lifestyle. Bilingual UI with light/dark themes and a five-page intro you can replay. Sensors, whole-disk scanning and AV export remain impossible on iOS."))
-                        .font(.system(size: 13))
-                        .foregroundStyle(Color.gunmuText)
-                        .lineSpacing(3)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(16)
-                .gunmuGlass(corner: 18)
-
-                // 版本信息（独立一栏）
-                VStack(alignment: .leading, spacing: 10) {
-                    SectionTitle(text: L.t("版本信息", "Version"))
-                    infoRow(L.t("版本", "Version"), Registry.version)
-                    infoRow(L.t("构建号", "Build"), "5")
-                    infoRow(L.t("工具数量", "Tools"), "\(Registry.all.count)")
-                    infoRow(L.t("系统要求", "Requires"), "iOS 16.0+")
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(16)
-                .gunmuGlass(corner: 18)
-
-                // 重看启动介绍
-                Button {
-                    Haptics.tap()
-                    onboarded = false
-                } label: {
-                    HStack {
-                        Image(systemName: "sparkles")
-                        Text(L.t("重看启动介绍", "Replay intro"))
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 12))
-                            .foregroundStyle(Color.gunmuSub)
-                    }
-                    .font(.system(size: 14))
-                    .foregroundStyle(Color.gunmuPrimary)
-                    .padding(16)
-                    .frame(maxWidth: .infinity)
-                    .gunmuGlass(corner: 18)
-                }
-                .buttonStyle(.plain)
-
-                // 仓库
-                Link(destination: URL(string: "https://github.com/Juzi-De-Juzi/Wave")!) {
-                    HStack {
-                        Image(systemName: "link")
-                        Text(L.t("GitHub 仓库", "GitHub Repository"))
-                        Spacer()
-                        Image(systemName: "arrow.up.right")
-                    }
-                    .font(.system(size: 14))
-                    .foregroundStyle(Color.gunmuPrimary)
-                    .padding(16)
-                    .frame(maxWidth: .infinity)
-                    .gunmuGlass(corner: 18)
-                }
-                .buttonStyle(.plain)
-
-                Text(L.t("所有数据只存在这台设备上，卸载即删除。", "All data stays on this device and is removed on uninstall."))
-                    .font(.system(size: 11))
-                    .foregroundStyle(Color.gunmuSub)
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, 6)
+                footerVersion
             }
             .padding(16)
         }
         .background(GunmuBackground())
-        .navigationTitle(L.t("设置", "Settings"))
+        .navigationTitle(L.t("关于", "About"))
+        .sheet(isPresented: $showLicenses) { LicenseSheet() }
     }
 
-    private func infoRow(_ title: String, _ value: String) -> some View {
-        HStack {
+    // MARK: 品牌卡
+    private var brandCard: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 14) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(Color.gunmuPrimary.opacity(0.14))
+                    WaveMark()
+                        .stroke(Color.gunmuPrimary, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                        .frame(width: 26, height: 12)
+                }
+                .frame(width: 46, height: 46)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Wave")
+                        .font(.system(size: 20, weight: .bold))
+                        .foregroundStyle(Color.gunmuText)
+                    Text(L.t("工具箱", "Toolbox"))
+                        .font(.system(size: 12))
+                        .foregroundStyle(Color.gunmuSub)
+                }
+                Spacer()
+            }
+            .padding(18)
+
+            Divider().opacity(0.35)
+
+            Link(destination: URL(string: "https://github.com/Juzi-De-Juzi/Wave")!) {
+                HStack(spacing: 12) {
+                    Image(systemName: "chevron.left.forwardslash.chevron.right")
+                        .font(.system(size: 16))
+                        .foregroundStyle(Color.gunmuPrimary)
+                    Text("Juzi-De-Juzi/Wave")
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundStyle(Color.gunmuPrimary)
+                    Spacer()
+                    Image(systemName: "arrow.up.right")
+                        .font(.system(size: 14))
+                        .foregroundStyle(Color.gunmuSub)
+                }
+                .padding(18)
+            }
+            .buttonStyle(.plain)
+        }
+        .gunmuGlass(corner: 20)
+    }
+
+    // MARK: 兼容性卡
+    private var compatibilityCard: some View {
+        VStack(spacing: 0) {
+            rowLabel(L.t("兼容性", "Compatibility"),
+                     value: "iOS 16.0+",
+                     showChevron: true)
+
+            Divider().opacity(0.35)
+
+            Button {
+                Haptics.tap()
+                onboarded = false
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "questionmark.circle")
+                        .font(.system(size: 18))
+                        .foregroundStyle(Color.gunmuPrimary)
+                    Text(L.t("安装指南", "Setup Guide"))
+                        .font(.system(size: 15))
+                        .foregroundStyle(Color.gunmuText)
+                    Spacer()
+                    chevron
+                }
+                .padding(18)
+            }
+            .buttonStyle(.plain)
+        }
+        .gunmuGlass(corner: 18)
+    }
+
+    // MARK: 偏好卡
+    private var preferencesCard: some View {
+        VStack(spacing: 0) {
+            Menu {
+                ForEach(Appearance.allCases) { item in
+                    Button { appearance = item.rawValue } label: {
+                        HStack {
+                            if appearance == item.rawValue { Image(systemName: "checkmark") }
+                            Text(item.title)
+                        }
+                    }
+                }
+            } label: {
+                rowLabel(L.t("主题", "Theme"),
+                         value: (Appearance(rawValue: appearance) ?? .system).title,
+                         showChevron: false, dropDown: true)
+            }
+
+            Divider().opacity(0.35)
+
+            HStack {
+                Text(L.t("震动反馈", "Haptics"))
+                    .font(.system(size: 15))
+                    .foregroundStyle(Color.gunmuText)
+                Spacer()
+                Toggle("", isOn: $haptics)
+                    .tint(.gunmuPrimary)
+                    .labelsHidden()
+            }
+            .padding(18)
+
+            Divider().opacity(0.35)
+
+            Menu {
+                ForEach(AppLanguage.allCases) { item in
+                    Button { lang = item.rawValue } label: {
+                        HStack {
+                            if lang == item.rawValue { Image(systemName: "checkmark") }
+                            Text(item.title)
+                        }
+                    }
+                }
+            } label: {
+                rowLabel(L.t("语言", "Language"),
+                         value: (AppLanguage(rawValue: lang) ?? .system).title,
+                         showChevron: false, dropDown: true)
+            }
+        }
+        .gunmuGlass(corner: 18)
+    }
+
+    // MARK: 鸣谢与许可
+    private var licenseCard: some View {
+        Button {
+            Haptics.tap()
+            showLicenses = true
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "book.closed")
+                    .font(.system(size: 18))
+                    .foregroundStyle(Color.gunmuPrimary)
+                Text(L.t("鸣谢与许可", "Credits & Licenses"))
+                    .font(.system(size: 15))
+                    .foregroundStyle(Color.gunmuText)
+                Spacer()
+                chevron
+            }
+            .padding(18)
+        }
+        .buttonStyle(.plain)
+        .gunmuGlass(corner: 18)
+    }
+
+    // MARK: 底部版本信息
+    private var footerVersion: some View {
+        VStack(spacing: 4) {
+            Text("Version \(Registry.version) (\(Registry.build))")
+                .font(.system(size: 12, weight: .medium))
+            Text("Developed by JZH")
+            Text("© 2026 Juzi-De-Juzi")
+        }
+        .font(.system(size: 12))
+        .foregroundStyle(Color.gunmuSub)
+        .frame(maxWidth: .infinity)
+        .padding(.top, 12)
+    }
+
+    private var chevron: some View {
+        Image(systemName: "chevron.right")
+            .font(.system(size: 13))
+            .foregroundStyle(Color.gunmuSub)
+    }
+
+    private func rowLabel(_ title: String, value: String,
+                          showChevron: Bool, dropDown: Bool = false) -> some View {
+        HStack(spacing: 12) {
             Text(title)
-                .font(.system(size: 13))
-                .foregroundStyle(Color.gunmuSub)
+                .font(.system(size: 15))
+                .foregroundStyle(Color.gunmuText)
             Spacer()
             Text(value)
-                .font(.system(size: 13, weight: .medium))
+                .font(.system(size: 14))
+                .foregroundStyle(Color.gunmuSub)
+            if dropDown {
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color.gunmuSub)
+            }
+            if showChevron { chevron }
+        }
+        .padding(18)
+    }
+
+    private func footNote(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: 12))
+            .foregroundStyle(Color.gunmuSub)
+            .lineSpacing(3)
+            .padding(.horizontal, 6)
+    }
+}
+
+// MARK: - 鸣谢与许可（弹层）
+
+struct LicenseSheet: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    section(L.t("应用自有内容", "First-party"),
+                            L.t("应用代码、工具图标、界面配色与布局均为作者自绘，随本项目以 MIT 许可证发布。",
+                                "App code, tool icons, colors and layouts are original work, released under the MIT license."))
+                    section(L.t("系统框架", "System frameworks"),
+                            L.t("二维码生成使用 Apple CoreImage；图片处理与滤镜使用 CoreImage、UIKit 与 AVFoundation，均为 Apple 提供的系统框架。",
+                                "QR generation uses Apple CoreImage; image processing and filters use CoreImage, UIKit and AVFoundation, all Apple system frameworks."))
+                    section(L.t("致谢", "Acknowledgments"),
+                            L.t("感谢所有试用与反馈的用户。",
+                                "Thanks to everyone who tried the build and gave feedback."))
+                }
+                .padding(16)
+            }
+            .navigationTitle(L.t("鸣谢与许可", "Credits & Licenses"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(L.t("关闭", "Close")) { dismiss() }
+                }
+            }
+        }
+    }
+
+    private func section(_ title: String, _ body: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(Color.gunmuText)
+            Text(body)
+                .font(.system(size: 13))
+                .foregroundStyle(Color.gunmuSub)
+                .lineSpacing(3)
         }
     }
 }
