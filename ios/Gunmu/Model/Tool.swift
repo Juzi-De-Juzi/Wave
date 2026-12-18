@@ -95,7 +95,7 @@ struct Tool: Identifiable {
 
 enum Registry {
     static let version = "2.2-beta"
-    static let build = "39"
+    static let build = "40"
 
     /// 每次访问都重新构建，保证切换语言后名称/字段立刻跟着变。
     /// 第一批工具（52 个）。

@@ -16,7 +16,7 @@ struct DiaryEntry: Codable, Identifiable {
 
 final class TodoStore: ObservableObject {
     @Published var items: [TodoItem] = []
-    private let key = "gunmu.todo.v1"
+    private let key = "wave.todo.v1"
 
     init() { load() }
 
@@ -53,7 +53,7 @@ final class TodoStore: ObservableObject {
 
 final class DiaryStore: ObservableObject {
     @Published var entries: [DiaryEntry] = []
-    private let key = "gunmu.diary.v1"
+    private let key = "wave.diary.v1"
 
     init() { load() }
 

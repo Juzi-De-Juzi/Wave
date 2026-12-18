@@ -10,10 +10,10 @@ struct GunmuApp: App {
 }
 
 struct RootView: View {
-    @AppStorage("gunmu.lang") private var lang = "system"
-    @AppStorage("gunmu.appearance") private var appearance = "system"
-    @AppStorage("gunmu.tab") private var tab = 0
-    @AppStorage("gunmu.onboarded") private var onboarded = false
+    @AppStorage("wave.lang") private var lang = "system"
+    @AppStorage("wave.appearance") private var appearance = "system"
+    @AppStorage("wave.tab") private var tab = 0
+    @AppStorage("wave.onboarded") private var onboarded = false
 
     private var scheme: ColorScheme? {
         switch appearance {

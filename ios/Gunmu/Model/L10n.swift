@@ -1,10 +1,10 @@
 import Foundation
 
 /// 极简本地化：调用处直接写“中文 / English”，运行时按设置取一个。
-/// 语言选项存在 UserDefaults("gunmu.lang")，App 根视图监听它并整体重建。
+/// 语言选项存在 UserDefaults("wave.lang")，App 根视图监听它并整体重建。
 enum L {
     static var langCode: String {
-        UserDefaults.standard.string(forKey: "gunmu.lang") ?? "system"
+        UserDefaults.standard.string(forKey: "wave.lang") ?? "system"
     }
 
     static var isEN: Bool {

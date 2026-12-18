@@ -7,7 +7,7 @@ import CryptoKit
 enum DocKit {
 
     static func tempURL(_ name: String) -> URL {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("gunmu", isDirectory: true)
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("wave", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent(name)
     }

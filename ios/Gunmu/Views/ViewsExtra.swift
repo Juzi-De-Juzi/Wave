@@ -122,10 +122,10 @@ struct PomodoroView: View {
 // MARK: - 关于 / 设置
 
 struct SettingsView: View {
-    @AppStorage("gunmu.haptics") private var haptics = true
-    @AppStorage("gunmu.onboarded") private var onboarded = true
-    @AppStorage("gunmu.appearance") private var appearance = "system"
-    @AppStorage("gunmu.lang") private var lang = "system"
+    @AppStorage("wave.haptics") private var haptics = true
+    @AppStorage("wave.onboarded") private var onboarded = true
+    @AppStorage("wave.appearance") private var appearance = "system"
+    @AppStorage("wave.lang") private var lang = "system"
 
     @State private var showLicenses = false
     @State private var expanded: Expanded? = nil

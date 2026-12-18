@@ -107,7 +107,7 @@ extension Tools3 {
                  run: { _ in E3.launchSizes() }),
 
             Tool("bundleid", "Bundle ID 检查", "Bundle ID Check", .codec, "barcode",
-                 fields: [ToolField("Bundle ID", "Bundle ID", def: "com.jzh.gunmu")],
+                 fields: [ToolField("Bundle ID", "Bundle ID", def: "com.jzh.wave")],
                  run: { v in E3.bundleID(v[0]) }),
 
             Tool("semver", "版本号管理", "SemVer", .codec, "number.circle",
